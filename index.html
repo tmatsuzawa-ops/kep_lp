@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【1月限定】Google Workspace導入＋AI活用スタートダッシュキャンペーン</title>
+    <style>
+        /* ベーススタイル */
+        :root {
+            --primary-color: #1a73e8; /* Google Blue風 */
+            --secondary-color: #4285f4;
+            --accent-color: #fbbc04; /* 注意を引く黄色 */
+            --text-dark: #202124;
+            --text-gray: #5f6368;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --danger: #ea4335;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--white);
+            background-color: var(--danger);
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        /* ヘッダー */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-badge {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        /* 問題提起セクション */
+        .problem {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+        
+        .problem h2 {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+        }
+
+        .problem-cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .p-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            width: 280px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .p-card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* ソリューション（パッケージ内容） */
+        .solution {
+            padding: 80px 0;
+        }
+
+        .solution-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .package-box {
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .package-title {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .package-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .content-left {
+            flex: 1;
+            padding: 40px;
+            border-right: 1px solid #eee;
+            min-width: 300px;
+        }
+
+        .content-right {
+            flex: 1;
+            padding: 40px;
+            background-color: #fff8e1; /* 特典を目立たせる薄い黄色 */
+            min-width: 300px;
+            position: relative;
+        }
+
+        .bonus-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background-color: var(--danger);
+            color: var(--white);
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 4px;
+            box-shadow: 0 4px 4px rgba(0,0,0,0.2);
+        }
+
+        .price-strike {
+            text-decoration: line-through;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .price-free {
+            color: var(--danger);
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        ul.check-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.check-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            font-weight: bold;
+        }
+
+        ul.check-list li::before {
+            content: "✔";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+        }
+
+        /* 価格セクション */
+        .pricing {
+            text-align: center;
+            padding: 40px 0 80px;
+        }
+
+        .price-main {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .price-sub {
+            font-size: 1rem;
+            color: var(--text-gray);
+        }
+
+        /* CTAセクション */
+        .cta-section {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .package-content { flex-direction: column; }
+            .content-left { border-right: none; border-bottom: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">御社ロゴ（株式会社〇〇）</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">2026年 1月限定キャンペーン</div>
+            <h1>Google Workspace導入<br>×<br>生成AI活用スタートダッシュ</h1>
+            <p>
+                「導入したけど使われない」をゼロへ。<br>
+                初期構築に加え、社員向けAI研修を無償でバンドルした特別パッケージ。
+            </p>
+            <a href="#contact" class="btn">今すぐ無料で相談する</a>
+            <p style="margin-top: 15px; font-size: 0.9rem;">※先着10社様限定</p>
+        </div>
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <h2>こんなお悩みはありませんか？</h2>
+            <div class="problem-cards">
+                <div class="p-card">
+                    <div class="p-card-icon">😓</div>
+                    <h3>使い方が分からない</h3>
+                    <p>高機能なAIを入れても、現場の社員が使いこなせず宝の持ち腐れになっている。</p>
+                </div>
+                <div class="p-card">
+                    <div class="p-card-icon">🛡️</div>
+                    <h3>セキュリティが不安</h3>
+                    <p>無料のAIを勝手に使われて情報漏洩しないか、管理者が心配している。</p>
+                </div>
+                <div class="p-card">
+                    <div class="p-card-icon">💸</div>
+                    <h3>教育コストが高い</h3>
+                    <p>導入後に外部講師を呼ぶと、数十万円の追加コストがかかってしまう。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution">
+        <div class="container">
+            <div class="solution-header">
+                <h2>その課題、1月の導入なら「すべて解決」できます。</h2>
+                <p>2026年のビジネス環境構築と、社員教育をワンストップで提供します。</p>
+            </div>
+
+            <div class="package-box">
+                <div class="package-title">
+                    2026年 企業変革スタートダッシュ・パッケージ
+                </div>
+                <div class="package-content">
+                    <div class="content-left">
+                        <h3 style="color: var(--primary-color);">🏢 IT基盤構築（守り）</h3>
+                        <p>Google Workspaceのプロが、御社に最適な環境を構築します。</p>
+                        <ul class="check-list">
+                            <li>Google Workspace ライセンス手配</li>
+                            <li>初期セキュリティ設定・ポリシー策定</li>
+                            <li>ドメイン設定・アカウント発行支援</li>
+                            <li>管理者向け操作レクチャー</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-right">
+                        <div class="bonus-badge">1月限定特典</div>
+                        <h3 style="color: var(--danger);">🚀 AI活用支援（攻め）</h3>
+                        <p>通常は有償の研修プログラムを、今回は特別にセットでご提供。</p>
+                        
+                        <div style="margin-top: 20px; background: white; padding: 15px; border-radius: 8px;">
+                            <h4>特典1：AI活用 基礎セミナー</h4>
+                            <p class="price-strike">通常価格 150,000円〜</p>
+                            <p class="price-free">無料（0円）</p>
+                            <p style="font-size:0.9rem;">全社員が参加可能なオンライン形式。基本操作から安全な使い方までレクチャー。</p>
+                        </div>
+
+                        <div style="margin-top: 15px; background: white; padding: 15px; border-radius: 8px;">
+                            <h4>特典2：業務別プロンプト集</h4>
+                            <p class="price-strike">非売品</p>
+                            <p class="price-free">無料プレゼント</p>
+                            <p style="font-size:0.9rem;">「議事録」「メール返信」など、コピペで使える実務特化テンプレート。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <h2>パッケージ提供価格</h2>
+            <p>Google Workspace 環境構築 ＋ AI活用研修すべて込みで</p>
+            <div class="price-main">
+                <span style="font-size: 1.5rem;">初期費用</span>
+                400,000<span style="font-size: 1.5rem;">円〜（税別）</span>
+            </div>
+            <p class="price-sub">※ライセンス費用は別途月額となります。<br>※支援内容のカスタマイズにより変動する場合がございます。</p>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>2026年、AIで御社のビジネスを加速させませんか？</h2>
+            <p>まずは現状の課題をお聞かせください。最適なプランをご提案します。</p>
+            <br>
+            <a href="#" class="btn" style="background-color: var(--accent-color); color: var(--text-dark);">無料相談・お見積りはこちら</a>
+            <p style="margin-top: 20px; font-size: 0.9rem;">お申し込み期限：2026年1月31日まで<br>（上限数に達し次第、特典は終了となります）</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="text-align: center; padding: 20px; font-size: 0.8rem; color: #666;">
+            &copy; 2026 Your Company Name. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
